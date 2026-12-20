@@ -30,7 +30,6 @@ A browser-based behavioral finance coaching simulator. Practice guiding investor
 │   ├── progress.js     # Progress tab, report export, reset
 │   └── main.js         # Bootstrap
 ├── assets/             # Screenshots
-├── .nojekyll           # Tells GitHub Pages to serve files as-is
 ├── LICENSE             # MIT
 └── README.md
 ```
