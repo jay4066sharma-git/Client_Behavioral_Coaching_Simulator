@@ -2,7 +2,7 @@
 
 A browser-based behavioral finance coaching simulator. Practice guiding investors through fear, greed and herd behavior, then see the financial consequences of their decisions.
 
-**Live demo:** https://mindovermarkets-mind-over-markets-r.vercel.app/
+**Live demo:** https://mind-over-markets-repo.vercel.app
 
 ![Crisis Lab screenshot](assets/screenshot.png)
 
