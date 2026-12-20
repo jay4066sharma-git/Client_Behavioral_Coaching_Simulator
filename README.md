@@ -4,7 +4,7 @@ A browser-based behavioral finance coaching simulator. Practice guiding investor
 
 **Live demo:** https://mind-over-markets-repo.vercel.app
 
-![Crisis Lab screenshot](assets/screenshot.png)
+![Crisis Lab screenshot](mind-over-markets-repo/assets/screenshot.png)
 
 ## Features
 
