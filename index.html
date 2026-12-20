@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind Over Markets — Behavioral Finance Coaching Simulator</title>
+<meta name="description" content="Practice coaching investors through fear, greed and herd behavior. Includes a bias assessment, live client dialogues and a Monte Carlo crisis lab.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="hdr">
+  <div class="htop">
+    <div class="hlogo">🧠</div>
+    <div><div class="htitle">Mind Over Markets</div><div class="hsub">Behavioral finance coaching simulator</div></div>
+    <div class="hxp"><div><b id="hlv">Level 1</b> · <span id="hxp">0 XP</span></div><div class="xpbar"><i id="hbar" style="width:0%"></i></div></div>
+  </div>
+  <div class="nav" role="tablist">
+    <button class="nb on" role="tab" onclick="gt('bias')">🔍 Bias Profiler</button>
+    <button class="nb" role="tab" onclick="gt('coach')">💬 Coach a Client</button>
+    <button class="nb" role="tab" onclick="gt('crisis')">⚡ Crisis Lab</button>
+    <button class="nb" role="tab" onclick="gt('prof')">🏆 Progress</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- BIAS PROFILER -->
+<div class="panel on" id="p-bias">
+  <div class="g2">
+    <div>
+      <div class="card" id="bq"></div>
+      <div class="card">
+        <div class="ctitle">⚙️ Fine-tune your profile</div>
+        <div class="slrow"><label for="sla">Loss aversion</label><input type="range" id="sla" min="1" max="10" value="7" oninput="ub(true)"><span id="vla">7</span></div>
+        <div class="slrow"><label for="soc">Overconfidence</label><input type="range" id="soc" min="1" max="10" value="4" oninput="ub(true)"><span id="voc">4</span></div>
+        <div class="slrow"><label for="she">Herding tendency</label><input type="range" id="she" min="1" max="10" value="5" oninput="ub(true)"><span id="vhe">5</span></div>
+        <div class="slrow"><label for="sre">Recency bias</label><input type="range" id="sre" min="1" max="10" value="6" oninput="ub(true)"><span id="vre">6</span></div>
+        <div class="slrow"><label for="san">Anchoring</label><input type="range" id="san" min="1" max="10" value="5" oninput="ub(true)"><span id="van">5</span></div>
+        <div class="slrow"><label for="scf">Confirmation bias</label><input type="range" id="scf" min="1" max="10" value="4" oninput="ub(true)"><span id="vcf">4</span></div>
+      </div>
+      <div class="card" id="bpc"></div>
+    </div>
+    <div>
+      <div class="g3" id="bstats" style="margin-bottom:14px"></div>
+      <div class="card"><div class="ctitle">📊 Breakdown &amp; coaching interventions</div><div id="blist"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- COACH -->
+<div class="panel" id="p-coach">
+  <div class="chips" id="chips"></div>
+  <div class="g2">
+    <div>
+      <div class="card" id="cinfo"></div>
+      <div class="card"><div class="ctitle">❤️ Client state (live)</div><div id="ebars"></div><div class="note" id="egoal" style="margin-top:6px"></div></div>
+      <div class="card"><div class="ctitle">🧰 Frameworks</div>
+        <div class="note"><b>CALM</b> — <b>C</b>larify the situation · <b>A</b>cknowledge the emotion · <b>L</b>isten before advising · <b>M</b>aintain the plan.<br><b>WRAP</b> — <b>W</b>iden options · <b>R</b>eality-test assumptions · <b>A</b>ttain distance · <b>P</b>repare to be wrong.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ctitle">💬 Coaching session</div>
+        <div class="dlg" id="dlg" aria-live="polite"></div>
+        <div id="choices"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CRISIS LAB -->
+<div class="panel" id="p-crisis">
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="ctitle">💼 Client portfolio</div>
+        <div class="slrow"><label for="lc0">Starting corpus</label><input type="range" id="lc0" min="5" max="500" step="5" value="50" oninput="lab(true)"><span id="vlc0"></span></div>
+        <div class="slrow"><label for="lsip">Monthly SIP</label><input type="range" id="lsip" min="0" max="100" step="5" value="20" oninput="lab(true)"><span id="vlsip"></span></div>
+        <div class="slrow"><label for="lw">Equity allocation</label><input type="range" id="lw" min="20" max="100" step="5" value="70" oninput="lab(true)"><span id="vlw"></span></div>
+        <div class="slrow"><label for="ly">Years to goal</label><input type="range" id="ly" min="3" max="30" value="15" oninput="lab(true)"><span id="vly"></span></div>
+        <div class="slrow"><label for="lg">Goal corpus</label><input type="range" id="lg" min="20" max="1000" step="10" value="170" oninput="lab(true)"><span id="vlg"></span></div>
+      </div>
+      <div class="card">
+        <div class="ctitle">📉 Crash &amp; client reaction</div>
+        <div class="slrow"><label for="lcr">Equity crash</label><input type="range" id="lcr" min="10" max="50" value="30" oninput="lab(true)"><span id="vlcr"></span></div>
+        <div class="slrow"><label for="lcy">Crash hits in year</label><input type="range" id="lcy" min="1" max="14" value="3" oninput="lab(true)"><span id="vlcy"></span></div>
+        <div class="slrow"><label for="ld">Panic-seller returns after</label><input type="range" id="ld" min="1" max="8" value="3" oninput="lab(true)"><span id="vld"></span></div>
+        <div style="display:flex;gap:8px;margin-top:4px;align-items:center"><button class="btn sec" onclick="newDraw()">🎲 New random draw</button><span class="note" id="seedn"></span></div>
+        <div class="note" style="margin-top:9px">1,000 simulated futures per strategy. Equities: 11% average, 16% volatility. Debt: 6.5%. Annual steps, SIP added at the start of each year (simplified). The model has no built-in rebound premium, so real-world costs of missing a sharp recovery can be larger. Illustrative, not a forecast.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ctitle">📈 Portfolio value by strategy (median, with 10th–90th percentile band)</div>
+        <div id="fan"></div>
+        <div id="legend" class="note" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"></div>
+      </div>
+      <div class="card"><div class="ctitle">🧮 Outcomes</div><div id="lres"></div><div class="ins" id="lins"></div></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ctitle">📞 Client call planner</div>
+      <div class="slrow"><label for="spk">Client panic level</label><input type="range" id="spk" min="1" max="10" value="7" oninput="lab(true)"><span id="vpk"></span></div>
+      <div class="slrow"><label for="str2">Trust in you</label><input type="range" id="str2" min="1" max="10" value="6" oninput="lab(true)"><span id="vtr"></span></div>
+      <div class="g2" id="cstats" style="gap:10px;margin:10px 0"></div>
+      <div id="civs"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">🕰️ How long past drawdowns took to recover</div>
+      <div id="hist"></div>
+      <div class="note" style="margin-top:8px">Peak-to-recovery on price indices, rounded and approximate. Recovery time varies from months to many years, and past recoveries do not guarantee future ones.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="panel" id="p-prof">
+  <div class="g4" id="pstats" style="margin-bottom:14px"></div>
+  <div class="g2">
+    <div>
+      <div class="card"><div class="ctitle">🎯 Coaching skills</div><div id="skills"></div></div>
+      <div class="card"><div class="ctitle">🗂️ Recent sessions</div><div id="hist2"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sec" onclick="exportReport()">⬇️ Download report</button><button class="btn sec" onclick="resetAll()">Reset progress</button></div>
+      </div>
+    </div>
+    <div class="card"><div class="ctitle">🏆 Achievements</div><div id="achs"></div></div>
+  </div>
+  <div class="card"><div class="ctitle">📈 Career levels</div><div id="lvls"></div></div>
+</div>
+
+</div>
+<footer>Educational simulation. Models and scenarios are illustrative and are not investment advice.<span id="byline"></span></footer>
+<div class="toast" id="toast"></div>
+
+<script src="js/core.js"></script>
+<script src="js/bias.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/crisis.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
