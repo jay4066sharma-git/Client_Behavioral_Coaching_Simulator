@@ -43,10 +43,6 @@ python -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-## Deploy (GitHub Pages)
-
-Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
-
 ## How the simulation works
 
 - Equity returns are log-normal (11% mean, 16% volatility). Debt returns are normal (6.5% mean, 1.5% volatility).
